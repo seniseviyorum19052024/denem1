@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a1a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Yüzen Kalpler */
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .heart { position: absolute; color: var(--primary-pink); animation: float 6s infinite linear; opacity: 0; }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Kapak */
+        .parallax-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('foto1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .parallax-hero h1 { font-family: 'Dancing Script', cursive; font-size: clamp(3rem, 10vw, 6rem); }
+
+        /* Sayaç */
+        .counter-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Bölüm Yapıları */
+        section { padding: 100px 8%; position: relative; z-index: 1; display: flex; align-items: center; min-height: 100vh; }
+        
+        .reveal { opacity: 0; transform: translateY(80px); transition: all 1s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .content-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Fotoğraf ve Yazı Yerleşimi Değişimi */
+        .reverse { grid-template-columns: 1fr 1fr; direction: rtl; }
+        .reverse .text-box { direction: ltr; }
+
+        .img-box img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .text-box h2 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; margin-bottom: 20px; color: var(--primary-pink); }
+        .text-box p { font-size: 1.1rem; line-height: 1.8; color: #eee; }
+
+        /* Galeri */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; width: 100%; }
+        .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; transition: 0.4s; }
+        .gallery-grid img:hover { transform: scale(1.05); }
+
+        @media (max-width: 950px) {
+            .content-card, .reverse { grid-template-columns: 1fr; direction: ltr; padding: 30px; }
+            .img-box img { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <header class="parallax-hero">
+        <h1 class="reveal">Bizim Hikayemiz</h1>
+        <div class="counter-container reveal">
+            <div style="text-align:center"> <span id="days" style="font-size:1.5rem; font-weight:bold">0</span><br><small>GÜN</small></div>
+            <div style="text-align:center"> <span id="hours" style="font-size:1.5rem; font-weight:bold">0</span><br><small>SAAT</small></div>
+            <div style="text-align:center"> <span id="minutes" style="font-size:1.5rem; font-weight:bold">0</span><br><small>DAKİKA</small></div>
+        </div>
+    </header>
+
+    <section>
+        <div class="content-card reveal">
+            <div class="img-box"><img src="foto2.jpeg" alt="Anı 1"></div>
+            <div class="text-box">
+                <h2>İlk Heyecan</h2>
+                <p>Her şeyin başladığı o günü hatırlıyor musun? Gözlerinin içine ilk baktığımda, hayatımın geri kalanını orada geçirmek istediğimi anlamıştım.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-card reveal reverse">
+            <div class="img-box"><img src="foto7.jpeg" alt="Anı 2"></div>
+            <div class="text-box">
+                <h2>Birlikte İlk Tatil</h2>
+                <p>Yollarda söylediğimiz şarkılar, kaybolduğumuz sokaklar ve paylaştığımız tüm o kahkahalar... Seninle keşfetmek, dünyanın en güzel macerası.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-card reveal">
+            <div class="img-box"><img src="foto8.jpeg" alt="Anı 3"></div>
+            <div class="text-box">
+                <h2>En Sevdiğim Gülüşün</h2>
+                <p>Bazen sadece seni izliyorum. Farkında olmadan güldüğün o anlar, benim dünyadaki en güvenli sığınağım oluyor. İyi ki yanımdasın.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="flex-direction: column;">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 40px; color: var(--primary-pink);" class="reveal">Unutulmaz Kareler</h2>
+        <div class="gallery-grid reveal">
+            <img src="foto3.jpeg"> <img src="foto4.jpeg">
+            <img src="foto5.jpeg"> <img src="foto6.jpeg">
+        </div>
+    </section>
+
+    <section style="justify-content: center; text-align: center;">
+        <div class="reveal">
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 5rem; color: var(--primary-pink);">Daima...</h2>
+            <p style="font-size: 1.5rem; margin-top: 20px;">Seninle yaşlanmak tek hayalim.</p>
+        </div>
+    </section>
+
+    <script>
+        // Aşk Sayacı (Tarihi buraya girin)
+        const startDate = new Date(2023, 9, 15, 0, 0, 0); 
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+            document.getElementById('days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('minutes').innerText = Math.floor((diff / 60000) % 60);
+        }
+        setInterval(updateCounter, 1000); updateCounter();
+
+        // Scroll Reveal
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+            });
+        });
+
+        // Kalpler
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart'; heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.getElementById('heartBg').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
